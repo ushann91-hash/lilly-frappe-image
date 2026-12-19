@@ -1,7 +1,8 @@
 """Branding guard, run INSIDE the built image (stdlib only). Fails the build loudly.
 
 1. Every upstream file/pattern our overrides depend on must still exist (catches upstream moves/renames).
-2. Lilly's own shipped files must not contain vendor branding unless a line is tagged 'lilly-allow'.
+2. Lilly's shipped presentation files (css, html, svg, manifest, doctypes, business setup) must not contain vendor branding.
+   Files that must NAME vendors to match/replace them (overrides, install, lilly*.js) are exempt.
 3. Our override assets must be present in the image.
 """
 
@@ -24,7 +25,7 @@ VECTORS = [
 	("erpnext/erpnext/desktop_icon/erpnext.json", r'"name": "ERPNext"'),
 	("hrms/hrms/desktop_icon/frappe_hr.json", r'"name": "Frappe HR"'),
 	("hrms/hrms/www/hrms.py", r"def get_context"),
-	("hrms/frontend/src/views/Login.vue", r"Login to Frappe HR"),  # lilly-allow
+	("hrms/frontend/src/views/Login.vue", r"Login to Frappe HR"),
 ]
 
 OWN = os.path.join(APPS, "lilly_branding")
@@ -35,6 +36,7 @@ REQUIRED_OWN = [
 	"lilly_branding/public/images/icon-512.png", "lilly_branding/public/manifest/manifest.json",
 	"lilly_branding/overrides.py", "lilly_branding/setup/install.py",
 ]
+EXEMPT = {"overrides.py", "setup/install.py", "public/js/lilly.js", "public/js/lilly_portal.js", "public/js/lilly_web.js"}
 FORBIDDEN = re.compile(r"frappe\.io|erpnext\.com|frappehr|Frappe HR|ERPNext|Powered by|Frappe Technologies|Sent via", re.I)
 
 
@@ -51,15 +53,17 @@ def main():
 	for rel in REQUIRED_OWN:
 		if not os.path.exists(os.path.join(OWN, rel)):
 			fails.append(f"missing Lilly asset: {rel}")
-	for root, _dirs, files in os.walk(os.path.join(OWN, "lilly_branding")):
+	base = os.path.join(OWN, "lilly_branding")
+	for root, _dirs, files in os.walk(base):
 		for name in files:
-			if not name.endswith((".py", ".js", ".css", ".html", ".json", ".svg")):
-				continue
 			path = os.path.join(root, name)
+			rel = os.path.relpath(path, base).replace(os.sep, "/")
+			if rel in EXEMPT or not name.endswith((".py", ".js", ".css", ".html", ".json", ".svg")):
+				continue
 			with open(path, encoding="utf-8", errors="replace") as f:
 				for i, line in enumerate(f, 1):
 					if FORBIDDEN.search(line) and "lilly-allow" not in line:
-						fails.append(f"vendor branding in Lilly file {os.path.relpath(path, OWN)}:{i}: {line.strip()[:100]}")
+						fails.append(f"vendor branding in Lilly file {rel}:{i}: {line.strip()[:100]}")
 	if fails:
 		print("BRANDING CHECK FAILED")
 		for m in fails:
