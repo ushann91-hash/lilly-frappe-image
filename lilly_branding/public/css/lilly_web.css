@@ -1,37 +1,43 @@
-/* Login page and hrms portal. WCAG AA: rose #9C4A55 on cream/white passes. */
-:root {
-	--lilly-coral: #f2aab0;
-	--lilly-rose: #9c4a55;
-	--lilly-charcoal: #333333;
-	--lilly-cream: #faf5f0;
+/* Lilly website + login. Pure CSS split screen (no template overrides => upgrade safe). */
+html:root, html[data-theme="light"] {
+	--bg-color: #FAF5F0; --fg-color: #FFFFFF; --text-color: #333333; --heading-color: #333333;
+	--text-muted: #6B6B6B; --border-color: #E8DDD3; --btn-primary: #9C4A55; --primary-color: #9C4A55;
+	--control-bg: #FAF5F0;
 }
+.es-button[data-variant="solid"][data-theme="gray"], .btn-primary {
+	--bt-solid-bg: #9C4A55; --bt-solid-bg-hover: #8A3D4A; --bt-solid-bg-active: #7E3441; --bt-solid-fg: #FFFFFF;
+}
+.btn-primary { background: #9C4A55; border-color: #9C4A55; color: #fff; }
+:focus-visible { outline: 2px solid #9C4A55; outline-offset: 2px; }
+body { background: #FAF5F0; }
+.lilly-support { margin-top: 16px; text-align: center; font-size: 13px; color: #5A5A5A; }
+.lilly-support a { color: #8A3D4A; }
 
-body {
-	background: var(--lilly-cream);
-	color: var(--lilly-charcoal);
-	font-family: Arial, Helvetica, sans-serif;
-}
+body[data-path="login"] .for-login .page-card-head img.app-logo { display: none; }
+body[data-path="login"] .page-card { border: 1px solid #E8DDD3; border-radius: 12px; background: #fff; box-shadow: none; max-width: 380px; padding: 32px; }
+body[data-path="login"] .page-card-head h4 { font-family: Georgia, serif; font-size: 28px; color: #333; }
+body[data-path="login"] .form-control { height: 44px; border-color: #B9A99C; }
+body[data-path="login"] .form-control:focus { border-color: #9C4A55; box-shadow: 0 0 0 4px #FFE0F0; }
+body[data-path="login"] .lilly-sub { color: #6B6B6B; font-size: 14px; text-align: center; margin: -4px 0 12px; }
 
-.for-login .page-card,
-.for-login .login-content {
-	background: #ffffff;
-	border: 1px solid var(--lilly-coral);
-	border-radius: 12px;
+/* Brand panel: mobile = 120px pink strip with logo */
+body[data-path="login"]::before { content: ""; display: block; height: 120px; background: linear-gradient(160deg, #FFB6DD, #FFE0F0); }
+body[data-path="login"]::after {
+	content: ""; position: absolute; top: 18px; left: 50%; width: 140px; height: 84px; transform: translateX(-50%);
+	background: #9C4A55; -webkit-mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat;
 }
+body[data-path="login"] input.form-control { font-size: 16px; }
 
-.for-login .page-card-head h4,
-.page-card-head h4 {
-	font-family: Georgia, "Times New Roman", serif;
-	color: var(--lilly-rose);
+@media (min-width: 992px) {
+	body[data-path="login"]::before { position: fixed; inset: 0 auto 0 0; width: 52%; height: auto; z-index: 0; }
+	body[data-path="login"]::after { position: fixed; top: 50%; left: 26%; width: 220px; height: 160px; transform: translate(-50%, -75%); z-index: 1; }
+	body[data-path="login"] .page-content-wrapper { position: relative; z-index: 2; padding-left: 52%; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+	body[data-path="login"] .page-content-wrapper::before {
+		content: "Hand-dyed in Sri Lanka.\A Run with care."; white-space: pre; position: fixed; left: 26%; top: 50%; transform: translateX(-50%);
+		text-align: center; font: italic 20px/1.4 Georgia, serif; color: #4A1F2A; margin-top: 70px;
+	}
+	body[data-path="login"] .page-content-wrapper::after {
+		content: "Lilly Atelier Operations"; position: fixed; left: 32px; bottom: 24px; font-size: 13px; color: #4A1F2A;
+	}
 }
-
-.btn-primary {
-	background-color: var(--lilly-rose);
-	border-color: var(--lilly-rose);
-	color: #ffffff;
-}
-
-.web-footer a[href*="frappe.io"],
-.web-footer a[href*="erpnext.com"] {
-	display: none;
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

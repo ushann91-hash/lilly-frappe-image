@@ -1,58 +1,41 @@
-/* Lilly desk theme (first pass; refine with BRAND-KIT-ERP.md).
-   Coral #F2AAB0 = fills/rules only. Text uses deep rose #9C4A55 or charcoal #333. */
-:root {
-	--lilly-coral: #f2aab0;
-	--lilly-rose: #9c4a55;
-	--lilly-charcoal: #333333;
-	--lilly-cream: #faf5f0;
-	--lilly-sand: #f5e6d3;
+/* Lilly desk theme. Based on Frappe v16 espresso tokens + legacy aliases; no upstream edits. */
+html:root, html[data-theme="light"] {
+	--lilly-pink: #FFB6DD; --lilly-pink-50: #FFF1F8; --lilly-pink-100: #FFE0F0;
+	--lilly-rose: #9C4A55; --lilly-rose-700: #8A3D4A; --lilly-rose-800: #7E3441;
+	--lilly-cream: #FAF5F0; --lilly-sand: #F5E6D3; --lilly-hair: #E8DDD3;
+	--bg-color: #FAF5F0; --fg-color: #FFFFFF;
+	--surface-sidebar: #FAF5F0; --navbar-bg: #FAF5F0;
+	--sidebar-select-color: #FFE0F0; --fg-hover-color: #FFF1F8;
+	--control-bg: #FAF5F0; --subtle-fg: #F5E6D3;
+	--text-color: #333333; --heading-color: #333333; --text-muted: #6B6B6B;
+	--border-color: #E8DDD3;
+	--primary-color: #9C4A55; --btn-primary: #9C4A55;
+	--font-stack: Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
-
-body,
-.page-title .title-text,
-.form-control,
-.btn {
-	font-family: Arial, Helvetica, sans-serif;
+.es-button[data-variant="solid"][data-theme="gray"], .btn-primary {
+	--bt-solid-bg: #9C4A55; --bt-solid-bg-hover: #8A3D4A; --bt-solid-bg-active: #7E3441; --bt-solid-fg: #FFFFFF;
 }
-
-h1, h2, h3,
-.page-title .title-text,
-.widget-title,
-.navbar-brand {
-	font-family: Georgia, "Times New Roman", serif;
+.btn-primary { background: #9C4A55; border-color: #9C4A55; color: #fff; }
+.btn-primary:hover { background: #8A3D4A; border-color: #8A3D4A; }
+.btn-primary:active { background: #7E3441; }
+:focus-visible { outline: 2px solid #9C4A55; outline-offset: 2px; }
+h1, h2, h3, .page-title .title-text, .workspace-title { font-family: Georgia, "Times New Roman", serif; }
+a { color: #8A3D4A; }
+.sidebar-item-container.active-sidebar, .sidebar-item-container.selected, .standard-sidebar-item.selected {
+	background: #FFE0F0; box-shadow: inset 3px 0 0 #9C4A55; color: #7E3441;
 }
-
-[data-theme="light"] {
-	--primary: var(--lilly-rose);
-	--primary-color: var(--lilly-rose);
-	--bg-color: var(--lilly-cream);
-	--navbar-bg: #ffffff;
-	--text-color: var(--lilly-charcoal);
+.list-row-head, .datatable .dt-header .dt-cell { background: #F5E6D3; }
+.list-row:hover, .dt-row:hover .dt-cell { background: #FFF1F8; }
+.list-row.selected, .dt-row-selected .dt-cell { background: #FFE0F0; }
+/* Vendor promos / banners in sidebars and trial/upgrade nudges */
+[class*="sidebar-banner"], .new-navigation-nudge, .trial-banner, .frappe-cloud-banner, .upgrade-banner { display: none !important; }
+/* Logo in navbar is a pink wordmark: show it in rose on cream */
+.navbar-brand img, img.app-logo { max-height: 32px; }
+html[data-theme="dark"] {
+	--bg-color: #1F1A1C; --btn-primary: #FFB6DD; --primary-color: #FFB6DD;
 }
-
-.btn-primary,
-.btn-primary:hover,
-.btn-primary:focus {
-	background-color: var(--lilly-rose);
-	border-color: var(--lilly-rose);
-	color: #ffffff;
+html[data-theme="dark"] .es-button[data-variant="solid"][data-theme="gray"], html[data-theme="dark"] .btn-primary {
+	--bt-solid-bg: #FFB6DD; --bt-solid-bg-hover: #FFC8E5; --bt-solid-bg-active: #FFA3D3; --bt-solid-fg: #3A1424;
+	background: #FFB6DD; color: #3A1424; border-color: #FFB6DD;
 }
-
-.navbar {
-	border-bottom: 2px solid var(--lilly-coral);
-}
-
-/* Hide upstream vendor links that survive settings (kept: licence notices) */
-.dropdown-help a[href*="frappe.io"],
-.dropdown-help a[href*="erpnext.com"],
-.dropdown-help a[href*="discuss.frappe"],
-.dropdown-help a[href*="frappe.school"] {
-	display: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	* {
-		animation-duration: 0.01ms !important;
-		transition-duration: 0.01ms !important;
-	}
-}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; } }

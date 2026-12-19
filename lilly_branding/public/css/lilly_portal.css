@@ -1,0 +1,12 @@
+/* Lilly HRMS employee portal (/hrms). Overrides the compiled Vue app by class, not by editing it. */
+:root { --lilly-rose: #9C4A55; }
+body, .bg-white { background-color: #FAF5F0; }
+.bg-gray-900 { background-color: #9C4A55 !important; }
+.hover\:bg-gray-800:hover { background-color: #8A3D4A !important; }
+.active\:bg-gray-700:active { background-color: #7E3441 !important; }
+.text-3xl.font-semibold { font-family: Georgia, serif; color: #333; }
+.lilly-logo { display: block; width: 120px; height: 70px; background: #9C4A55; -webkit-mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; }
+.lilly-support { text-align: center; font-size: 13px; color: #5A5A5A; margin-top: 24px; }
+.lilly-support a { color: #8A3D4A; }
+ion-content { --background: #FAF5F0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

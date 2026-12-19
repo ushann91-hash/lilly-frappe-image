@@ -4,13 +4,33 @@ on:
   push:
     branches: [branding-v16]
 permissions:
-  contents: read
+  contents: write
   packages: write
+concurrency:
+  group: build-image-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Generate PNG icons from the vector logo
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          cd lilly_branding/public/images
+          INNER=$(sed -E 's#^<svg[^>]*>##; s#</svg>[[:space:]]*$##; s/fill="#[0-9a-fA-F]+"/fill="#9C4A55"/g' lilly-wordmark.svg)
+          cat > /tmp/icon.svg <<EOF
+          <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#FFE0F0"/><svg x="56" y="110" width="400" height="291" viewBox="50 34 143 104">$INNER</svg></svg>
+          EOF
+          cat > /tmp/logo.svg <<EOF
+          <svg xmlns="http://www.w3.org/2000/svg" width="400" height="291" viewBox="50 34 143 104">$INNER</svg>
+          EOF
+          for s in 180 192 512; do rsvg-convert -w $s -h $s /tmp/icon.svg -o icon-$s.png; done
+          rsvg-convert -w 400 /tmp/logo.svg -o lilly-logo-400.png
+          cd "$GITHUB_WORKSPACE"
+          git config user.name lilly-ci && git config user.email ci@users.noreply.github.com
+          git add lilly_branding/public/images/*.png
+          if ! git diff --cached --quiet; then git commit -m "ci: regenerate Lilly PNG icons" && git push origin HEAD:${{ github.ref_name }}; fi
       - uses: actions/checkout@v4
         with:
           repository: frappe/frappe_docker
@@ -22,18 +42,27 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/setup-buildx-action@v3
-      - name: Build and push (no deploy)
+      - name: Build and push candidate tag (no deploy)
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr A-Z a-z)
           IMG=ghcr.io/$OWNER/lilly-frappe
-          DATE=$(date -u +%Y%m%d)
-          SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
+          SHORT=$(git rev-parse --short HEAD)
+          echo "IMG=$IMG" >> $GITHUB_ENV
+          echo "CAND=$IMG:v16-lilly-$(date -u +%Y%m%d)-$SHORT" >> $GITHUB_ENV
+          echo "FINAL=$IMG:v16-lilly-$(date -u +%Y%m%d)" >> $GITHUB_ENV
           docker buildx build \
             --build-arg=FRAPPE_PATH=https://github.com/frappe/frappe \
             --build-arg=FRAPPE_BRANCH=v16.67.1 \
             --secret=id=apps_json,src=apps.json \
             --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
-            --tag $IMG:v16-lilly-$DATE \
-            --tag $IMG:v16-lilly-$DATE-$SHORT \
+            --tag $IMG:v16-lilly-$(date -u +%Y%m%d)-$SHORT \
             --file frappe_docker/images/custom/Containerfile \
             --push frappe_docker
+      - name: Branding guard inside the built image
+        run: |
+          docker run --rm --entrypoint /home/frappe/frappe-bench/env/bin/python \
+            -v "$PWD/scripts:/chk:ro" "$CAND" /chk/check_branding.py
+      - name: Promote candidate to the final tag (only if guard passed)
+        run: |
+          docker buildx imagetools create -t "$FINAL" "$CAND"
+          echo "BUILT TAG: $FINAL (also $CAND)"
