@@ -1,0 +1,37 @@
+/* Login page and hrms portal. WCAG AA: rose #9C4A55 on cream/white passes. */
+:root {
+	--lilly-coral: #f2aab0;
+	--lilly-rose: #9c4a55;
+	--lilly-charcoal: #333333;
+	--lilly-cream: #faf5f0;
+}
+
+body {
+	background: var(--lilly-cream);
+	color: var(--lilly-charcoal);
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+.for-login .page-card,
+.for-login .login-content {
+	background: #ffffff;
+	border: 1px solid var(--lilly-coral);
+	border-radius: 12px;
+}
+
+.for-login .page-card-head h4,
+.page-card-head h4 {
+	font-family: Georgia, "Times New Roman", serif;
+	color: var(--lilly-rose);
+}
+
+.btn-primary {
+	background-color: var(--lilly-rose);
+	border-color: var(--lilly-rose);
+	color: #ffffff;
+}
+
+.web-footer a[href*="frappe.io"],
+.web-footer a[href*="erpnext.com"] {
+	display: none;
+}

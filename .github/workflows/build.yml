@@ -2,8 +2,7 @@ name: build-image
 on:
   workflow_dispatch:
   push:
-    branches: [v16]
-    paths: [apps.json, .github/workflows/build.yml]
+    branches: [branding-v16]
 permissions:
   contents: read
   packages: write
@@ -23,15 +22,18 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/setup-buildx-action@v3
-      - name: Build and push
+      - name: Build and push (no deploy)
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr A-Z a-z)
           IMG=ghcr.io/$OWNER/lilly-frappe
+          DATE=$(date -u +%Y%m%d)
+          SHORT=$(echo "${{ github.sha }}" | cut -c1-7)
           docker buildx build \
             --build-arg=FRAPPE_PATH=https://github.com/frappe/frappe \
             --build-arg=FRAPPE_BRANCH=v16.67.1 \
             --secret=id=apps_json,src=apps.json \
             --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
-            --tag $IMG:v16-20261219 \
+            --tag $IMG:v16-lilly-$DATE \
+            --tag $IMG:v16-lilly-$DATE-$SHORT \
             --file frappe_docker/images/custom/Containerfile \
             --push frappe_docker

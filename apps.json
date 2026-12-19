@@ -1,4 +1,5 @@
 [
   { "url": "https://github.com/frappe/erpnext", "branch": "v16.64.0" },
-  { "url": "https://github.com/frappe/hrms", "branch": "v16.61.0" }
+  { "url": "https://github.com/frappe/hrms", "branch": "v16.61.0" },
+  { "url": "https://github.com/ushann91-hash/lilly-frappe-image", "branch": "branding-v16" }
 ]

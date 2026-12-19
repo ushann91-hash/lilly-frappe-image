@@ -1,0 +1,58 @@
+/* Lilly desk theme (first pass; refine with BRAND-KIT-ERP.md).
+   Coral #F2AAB0 = fills/rules only. Text uses deep rose #9C4A55 or charcoal #333. */
+:root {
+	--lilly-coral: #f2aab0;
+	--lilly-rose: #9c4a55;
+	--lilly-charcoal: #333333;
+	--lilly-cream: #faf5f0;
+	--lilly-sand: #f5e6d3;
+}
+
+body,
+.page-title .title-text,
+.form-control,
+.btn {
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3,
+.page-title .title-text,
+.widget-title,
+.navbar-brand {
+	font-family: Georgia, "Times New Roman", serif;
+}
+
+[data-theme="light"] {
+	--primary: var(--lilly-rose);
+	--primary-color: var(--lilly-rose);
+	--bg-color: var(--lilly-cream);
+	--navbar-bg: #ffffff;
+	--text-color: var(--lilly-charcoal);
+}
+
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+	background-color: var(--lilly-rose);
+	border-color: var(--lilly-rose);
+	color: #ffffff;
+}
+
+.navbar {
+	border-bottom: 2px solid var(--lilly-coral);
+}
+
+/* Hide upstream vendor links that survive settings (kept: licence notices) */
+.dropdown-help a[href*="frappe.io"],
+.dropdown-help a[href*="erpnext.com"],
+.dropdown-help a[href*="discuss.frappe"],
+.dropdown-help a[href*="frappe.school"] {
+	display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
