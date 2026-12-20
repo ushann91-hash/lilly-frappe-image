@@ -36,6 +36,24 @@ jobs:
           repository: frappe/frappe_docker
           ref: v5.0.0+f16
           path: frappe_docker
+      - name: Prepare the HRMS login patch
+        run: |
+          cp scripts/hrms-login.patch frappe_docker/hrms-login.patch
+          python3 - <<'PYTHON'
+          from pathlib import Path
+
+          path = Path("frappe_docker/images/custom/Containerfile")
+          source = path.read_text()
+          runtime_stage = "FROM base AS backend"
+          if source.count(runtime_stage) != 1:
+              raise SystemExit("Expected one backend stage in the upstream Containerfile")
+          patch_build = """COPY --chown=frappe:0 hrms-login.patch /tmp/hrms-login.patch
+          WORKDIR /home/frappe/frappe-bench/apps/hrms
+          RUN git apply --check /tmp/hrms-login.patch && git apply /tmp/hrms-login.patch && yarn build-pwa
+
+          """
+          path.write_text(source.replace(runtime_stage, patch_build + runtime_stage))
+          PYTHON
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io

@@ -1,0 +1,213 @@
+--- a/frontend/src/data/session.js
++++ b/frontend/src/data/session.js
+@@ -14,7 +14,7 @@
+ }
+ 
+ function handleLogin(response) {
+-	if (response.message === "Logged In") {
++	if (response.message === "Logged In" || response.message === "No App") {
+ 		userResource.reload()
+ 		employeeResource.reload()
+ 
+--- a/frontend/src/components/InstallPrompt.vue
++++ b/frontend/src/components/InstallPrompt.vue
+@@ -1,103 +1,54 @@
+ <template>
+-	<!-- Install PWA dialog -->
+-	<Dialog v-model="showDialog">
+-		<template #body-title>
+-			<h2 class="text-lg font-bold">{{ __("Install Frappe HR") }} </h2>
+-		</template>
+-		<template #body-content>
+-			<p>{{ __("Get the app on your device for easy access & a better experience!") }} </p>
+-		</template>
+-		<template #actions>
+-			<Button variant="solid" @click="() => install()" class="py-5 w-full">
+-				<template #prefix><FeatherIcon name="download" class="w-4" /></template>
+-				{{ __("Install") }}
+-			</Button>
+-		</template>
+-	</Dialog>
+-
+-	<!-- iOS installation info message -->
+-	<Popover :show="iosInstallMessage" placement="bottom">
+-		<template #body>
+-			<div
+-				class="mt-[calc(100vh-15rem)] flex flex-col gap-3 mx-2 rounded py-5 bg-blue-100 drop-shadow-xl"
++	<aside
++		v-if="session.isLoggedIn && route.name === 'Home' && (deferredPrompt || iosInstallMessage) && !dismissed"
++		class="fixed inset-x-4 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 mx-auto max-w-sm rounded-xl bg-white p-4 text-gray-900 shadow-md"
++		:aria-label="__('Install Lilly')"
++	>
++		<div class="flex items-center justify-between gap-3">
++			<h2 class="text-base font-semibold">{{ __("Install Lilly") }}</h2>
++			<button
++				type="button"
++				class="rounded px-3 py-2 text-sm text-gray-700 underline focus-visible:ring-2"
++				@click="dismissed = true"
+ 			>
+-				<div
+-					class="flex flex-row text-center items-center justify-between mb-1 px-3"
+-				>
+-					<span class="text-base text-gray-900 font-bold">
+-						{{ __("Install Frappe HR") }}
+-					</span>
+-					<span class="inline-flex items-baseline">
+-						<FeatherIcon
+-							name="x"
+-							class="ms-auto h-4 w-4 text-gray-700"
+-							@click="iosInstallMessage = false"
+-						/>
+-					</span>
+-				</div>
+-				<div class="text-xs text-gray-800 px-3">
+-					<span class="flex flex-col gap-2">
+-						<span>
+-							{{ __("Get the app on your iPhone for easy access & a better experience") }}
+-						</span>
+-						<span class="inline-flex items-start whitespace-nowrap">
+-							<span>{{ __("Tap") }}&nbsp;</span>
+-							<FeatherIcon name="share" class="h-4 w-4 text-blue-600" />
+-							<span>&nbsp;{{ __('and then "Add to Home Screen"') }}</span>
+-						</span>
+-					</span>
+-				</div>
+-			</div>
+-		</template>
+-	</Popover>
++				{{ __("Close") }}
++			</button>
++		</div>
++		<p v-if="iosInstallMessage" class="mt-2 text-sm">
++			{{ __("Tap Share, then Add to Home Screen.") }}
++		</p>
++		<Button v-else variant="solid" class="mt-2" @click="install">
++			{{ __("Install") }}
++		</Button>
++	</aside>
+ </template>
+ 
+ <script setup>
+-import { ref } from "vue"
+-
+-import { Dialog, Popover, FeatherIcon } from "frappe-ui"
+-
+-// Initialize deferredPrompt for use later to show browser install prompt.
+-const deferredPrompt = ref(null)
+-const showDialog = ref(false)
+-const iosInstallMessage = ref(false)
+-
+-const isIos = () => {
+-	// Detects if device is on iOS
+-	const userAgent = window.navigator.userAgent.toLowerCase()
+-	return /iphone|ipad|ipod/.test(userAgent)
+-}
+-
+-// Detects if device is in standalone mode
+-const isInStandaloneMode = () =>
+-	"standalone" in window.navigator && window.navigator.standalone
+-
+-// Checks if should display install popup notification:
+-if (isIos() && !isInStandaloneMode()) {
+-	iosInstallMessage.value = true
+-}
+-
+-window.addEventListener("beforeinstallprompt", (e) => {
+-	// Prevent the mini-infobar from appearing on mobile
+-	e.preventDefault()
+-	// Stash the event so it can be triggered later.
+-	deferredPrompt.value = e
+-	if (isIos() && !isInStandaloneMode()) {
+-		iosInstallMessage.value = true
+-	} else {
+-		showDialog.value = true
+-	}
+-	// Optionally, send analytics event that PWA install promo was shown.
+-	console.log(`'beforeinstallprompt' event was fired.`)
++import { inject, ref, shallowRef } from "vue"
++import { useRoute } from "vue-router"
++import { Button } from "frappe-ui"
++
++const session = inject("$session")
++const route = useRoute()
++const deferredPrompt = shallowRef(null)
++const dismissed = ref(false)
++const iosInstallMessage = ref(
++	/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone
++)
++
++window.addEventListener("beforeinstallprompt", (event) => {
++	event.preventDefault()
++	deferredPrompt.value = event
+ })
+ 
+ window.addEventListener("appinstalled", () => {
+-	showDialog.value = false
++	dismissed.value = true
+ 	deferredPrompt.value = null
+ })
+ 
+ async function install() {
+-	deferredPrompt.value.prompt()
+-	showDialog.value = false
++	const prompt = deferredPrompt.value
++	deferredPrompt.value = null
++	if (prompt) await prompt.prompt()
+ }
+ </script>
+--- a/frontend/src/views/InvalidEmployee.vue
++++ b/frontend/src/views/InvalidEmployee.vue
+@@ -1,38 +1,28 @@
+ <template>
+ 	<ion-page>
+ 		<ion-content class="ion-padding">
+-			<div class="flex h-screen w-screen flex-col justify-center bg-white">
+-				<Dialog
+-					:options="{
+-						title: __('Login Failed'),
+-						message: __('No active employee found associated with the email ID {0}. Try logging in with your employee email ID or contact your HR manager for access.', [session?.user]),
+-						size: 'lg',
+-						actions: [
+-							{
+-								label: __('Go to Login'),
+-								variant: 'solid',
+-								onClick: () => session.logout.submit(),
+-							},
+-						],
+-					}"
+-					v-model="showDialog"
+-					@close="
+-						() => {
+-							session.logout.submit()
+-							showDialog = false
+-						}
+-					"
+-				/>
+-			</div>
++			<main class="mx-auto max-w-md px-4 py-12 text-gray-900">
++				<h1 class="text-xl font-semibold">{{ __("Employee profile unavailable") }}</h1>
++				<p class="mt-3 text-sm">
++					{{ __("Your account has no active employee profile linked. Contact support for help.") }}
++				</p>
++				<a href="mailto:support@lilly.lk" class="mt-2 inline-block underline">
++					support@lilly.lk
++				</a>
++				<div class="mt-6">
++					<Button variant="solid" @click="session.logout.submit()">
++						{{ __("Return to login") }}
++					</Button>
++				</div>
++			</main>
+ 		</ion-content>
+ 	</ion-page>
+ </template>
+ 
+ <script setup>
+ import { IonPage, IonContent } from "@ionic/vue"
+-import { inject, ref } from "vue"
+-import { Dialog } from "frappe-ui"
++import { inject } from "vue"
++import { Button } from "frappe-ui"
+ 
+ const session = inject("$session")
+-const showDialog = ref(true)

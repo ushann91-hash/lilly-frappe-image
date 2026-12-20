@@ -26,6 +26,12 @@ body[data-path="login"]::before { content: ""; position: absolute; top: 0; left:
 /* Reserve room under the 120px strip so the card never sits under the logo (< 992px). */
 body[data-path="login"] .page-content-wrapper { position: relative; z-index: 2; padding: 144px 16px 24px; box-sizing: border-box; }
 body[data-path="login"] .page-card { width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+@media (width < 992px) {
+	body[data-path="login"],
+	body[data-path="login"] .page-content-wrapper { min-height: 100dvh; }
+	/* The upstream login card is a full viewport tall before the brand strip is added. */
+	body[data-path="login"] .page-card.login-content { min-height: 0; }
+}
 @media (max-width: 480px) { body[data-path="login"] .page-card { padding: 24px 20px; } body[data-path="login"] .page-card-head h4 { font-size: 24px; } }
 body[data-path="login"]::after {
 	content: ""; position: absolute; z-index: 1; top: 18px; left: 50%; width: 140px; height: 84px; transform: translateX(-50%);
