@@ -13,5 +13,17 @@ form .form-input:is([autocomplete="username"], [autocomplete="current-password"]
 	color: #6B6B6B;
 	opacity: 1;
 }
+form .form-input:is([autocomplete="username"], [autocomplete="current-password"]):is(:focus, :focus-visible) {
+	border-color: #8A3D4A;
+	box-shadow: none;
+	outline: 2px solid #8A3D4A;
+	outline-offset: 2px;
+}
+@media (max-width: 400px) {
+	/* Reduce the login wrapper's 32px gutters as the viewport narrows. */
+	.px-8:has(> form .form-input[autocomplete="current-password"]) {
+		padding-inline: clamp(12px, 10vw - 8px, 32px);
+	}
+}
 ion-content { --background: #FAF5F0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

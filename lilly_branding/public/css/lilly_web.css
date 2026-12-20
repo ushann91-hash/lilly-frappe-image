@@ -17,7 +17,12 @@ body[data-path="login"] .for-login .page-card-head img.app-logo { display: none;
 body[data-path="login"] .page-card { border: 1px solid #E8DDD3; border-radius: 12px; background: #fff; box-shadow: none; max-width: 380px; padding: 32px; }
 body[data-path="login"] .page-card-head h4 { font-family: Georgia, serif; font-size: 28px; color: #333; }
 body[data-path="login"] .form-control { height: 44px; border-color: #B9A99C; }
-body[data-path="login"] .form-control:focus { border-color: #9C4A55; box-shadow: 0 0 0 4px #FFE0F0; }
+body[data-path="login"] .page-card .form-control:is(:focus, :focus-visible) {
+	border-color: #8A3D4A;
+	box-shadow: none;
+	outline: 2px solid #8A3D4A;
+	outline-offset: 2px;
+}
 body[data-path="login"] .page-card label,
 body[data-path="login"] .page-card .form-control::placeholder { color: var(--text-muted); }
 body[data-path="login"] .page-card .form-control::placeholder { opacity: 1; }
