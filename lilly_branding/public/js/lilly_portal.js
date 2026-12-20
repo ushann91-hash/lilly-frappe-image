@@ -15,9 +15,7 @@
 			}
 			VENDOR.lastIndex = 0;
 		}
-		var title = Array.from(document.querySelectorAll("div")).find(function (d) {
-			return d.children.length === 0 && /^Sign in to Lilly$/.test(d.textContent.trim());
-		});
+		var title = document.querySelector("[data-lilly-login-heading]");
 		if (title) {
 			var box = title.parentElement;
 			var svg = box && box.querySelector("svg");

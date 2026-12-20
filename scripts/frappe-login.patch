@@ -1,0 +1,34 @@
+diff --git a/frappe/templates/includes/login/login.js b/frappe/templates/includes/login/login.js
+index 61c5dbe..5fbcb05 100644
+--- a/frappe/templates/includes/login/login.js
++++ b/frappe/templates/includes/login/login.js
+@@ -114,9 +114,10 @@ login.bind_events = function () {
+ 	});
+ 
+ 	$(".toggle-password").click(function () {
+-		var input = $($(this).attr("toggle"));
++		var input = $(document.getElementById(this.getAttribute("aria-controls")));
+ 		var isPassword = input.attr("type") == "password";
+ 		input.attr("type", isPassword ? "text" : "password");
++		$(this).attr("aria-label", isPassword ? {{ _("Hide password") | tojson }} : {{ _("Show password") | tojson }});
+ 		$(this).find("use").attr("href", isPassword ? "#icon-eye-off" : "#icon-eye");
+ 	});
+ 
+diff --git a/frappe/www/login.html b/frappe/www/login.html
+index 7314d16..a7e8002 100644
+--- a/frappe/www/login.html
++++ b/frappe/www/login.html
+@@ -26,9 +26,12 @@
+ 				<input type="password" id="login_password" class="form-control" placeholder="••••••••"
+ 					autocomplete="current-password" required>
+ 
+-				<svg toggle="#login_password" class="icon icon-sm toggle-password" xmlns="http://www.w3.org/2000/svg">
++				<button type="button" class="toggle-password" aria-controls="login_password"
++					aria-label="{{ _("Show password") }}">
++					<svg class="icon icon-sm" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ 						<use href="#icon-eye"></use>
+ 					</svg>
++				</button>
+ 			</div>
+ 			<p class="field-error text-base text-ink-red-8 mb-0"></p>
+ 		</div>

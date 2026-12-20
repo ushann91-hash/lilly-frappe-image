@@ -211,3 +211,40 @@
  
  const session = inject("$session")
 -const showDialog = ref(true)
+ </script>
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -4,7 +4,7 @@
+ 		<meta charset="UTF-8" />
+ 		<meta
+ 			name="viewport"
+-			content="width=device-width, initial-scale=1.0, viewport-fit=cover maximum-scale=1.0, user-scalable=no"
++			content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+ 		/>
+ 		<title>Frappe HR</title>
+ 
+--- a/frontend/src/views/ForgotPassword.vue
++++ b/frontend/src/views/ForgotPassword.vue
+@@ -13,7 +13,7 @@
+ 						>
+ 							<FeatherIcon name="chevron-left" class="h-5 w-5" />
+ 						</Button>
+-						<h2 class="text-xl font-semibold text-gray-900">{{ __("Reset Password") }}</h2>
++						<h1 class="text-xl font-semibold text-gray-900">{{ __("Reset Password") }}</h1>
+ 					</header>
+ 
+ 					<div class="bg-white grow overflow-y-auto">
+--- a/frontend/src/views/Login.vue
++++ b/frontend/src/views/Login.vue
+@@ -34,9 +34,9 @@
+ 			<div v-else class="flex h-screen w-screen flex-col justify-center bg-white">
+ 				<div class="flex flex-col mx-auto gap-3 items-center">
+ 					<FrappeHRLogo class="h-8 w-8" />
+-					<div class="text-3xl font-semibold text-gray-900 text-center">
++					<h1 data-lilly-login-heading class="text-3xl font-semibold text-gray-900 text-center">
+ 						{{ __("Login to Frappe HR") }}
+-					</div>
++					</h1>
+ 				</div>
+ 
+ 				<div class="mx-auto mt-10 w-full px-8 sm:w-96">
