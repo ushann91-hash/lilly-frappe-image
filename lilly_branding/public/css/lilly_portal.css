@@ -8,5 +8,6 @@ body, .bg-white { background-color: #FAF5F0; }
 .lilly-logo { flex: none; margin: 0 auto 16px; max-width: 60vw; display: block; width: 120px; height: 70px; background: #9C4A55; -webkit-mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; }
 .lilly-support { text-align: center; font-size: 13px; color: #5A5A5A; margin-top: 24px; }
 .lilly-support a { color: #8A3D4A; }
+form a:is([href="/hrms/forgot-password"], [href^="/hrms/forgot-password?"]) { color: #8A3D4A; }
 ion-content { --background: #FAF5F0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

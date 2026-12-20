@@ -18,6 +18,7 @@ body[data-path="login"] .page-card { border: 1px solid #E8DDD3; border-radius: 1
 body[data-path="login"] .page-card-head h4 { font-family: Georgia, serif; font-size: 28px; color: #333; }
 body[data-path="login"] .form-control { height: 44px; border-color: #B9A99C; }
 body[data-path="login"] .form-control:focus { border-color: #9C4A55; box-shadow: 0 0 0 4px #FFE0F0; }
+body[data-path="login"] .form-login a[href="#forgot"] { color: #8A3D4A; }
 body[data-path="login"] .lilly-sub { color: #6B6B6B; font-size: 14px; text-align: center; margin: -4px 0 12px; }
 
 /* Brand panel: mobile = 120px pink strip with logo */
