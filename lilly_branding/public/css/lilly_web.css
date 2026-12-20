@@ -18,6 +18,9 @@ body[data-path="login"] .page-card { border: 1px solid #E8DDD3; border-radius: 1
 body[data-path="login"] .page-card-head h4 { font-family: Georgia, serif; font-size: 28px; color: #333; }
 body[data-path="login"] .form-control { height: 44px; border-color: #B9A99C; }
 body[data-path="login"] .form-control:focus { border-color: #9C4A55; box-shadow: 0 0 0 4px #FFE0F0; }
+body[data-path="login"] .page-card label,
+body[data-path="login"] .page-card .form-control::placeholder { color: var(--text-muted); }
+body[data-path="login"] .page-card .form-control::placeholder { opacity: 1; }
 body[data-path="login"] .form-login a[href="#forgot"] { color: #8A3D4A; }
 body[data-path="login"] .lilly-sub { color: #6B6B6B; font-size: 14px; text-align: center; margin: -4px 0 12px; }
 
@@ -44,7 +47,14 @@ body[data-path="login"] .page-card { width: 100%; margin-left: auto; margin-righ
 	/* The upstream login card is a full viewport tall before the brand strip is added. */
 	body[data-path="login"] .page-card.login-content { min-height: 0; }
 }
-@media (max-width: 480px) { body[data-path="login"] .page-card { padding: 24px 20px; } body[data-path="login"] .page-card-head h4 { font-size: 24px; } }
+@media (max-width: 480px) {
+	/* Use one outer gutter so nested padding leaves room for the fields. */
+	body[data-path="login"] .page-content-wrapper { padding-inline: clamp(8px, 25vw - 41px, 40px); }
+	body[data-path="login"] .page-content-wrapper main.container { padding-inline: 0; }
+	body[data-path="login"] .page-card { padding: 24px clamp(8px, 10vw - 12px, 20px); overflow-wrap: anywhere; }
+	body[data-path="login"] .page-card-head h4 { font-size: 24px; }
+	body[data-path="login"] .page-card .es-button { white-space: normal; }
+}
 body[data-path="login"]::after {
 	content: ""; position: absolute; z-index: 1; top: 18px; left: 50%; width: 140px; height: 84px; transform: translateX(-50%);
 	background: #9C4A55; -webkit-mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat;

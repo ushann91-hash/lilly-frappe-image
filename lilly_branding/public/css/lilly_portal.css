@@ -9,5 +9,9 @@ body, .bg-white { background-color: #FAF5F0; }
 .lilly-support { text-align: center; font-size: 13px; color: #5A5A5A; margin-top: 24px; }
 .lilly-support a { color: #8A3D4A; }
 form a:is([href="/hrms/forgot-password"], [href^="/hrms/forgot-password?"]) { color: #8A3D4A; }
+form .form-input:is([autocomplete="username"], [autocomplete="current-password"])::placeholder {
+	color: #6B6B6B;
+	opacity: 1;
+}
 ion-content { --background: #FAF5F0; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
