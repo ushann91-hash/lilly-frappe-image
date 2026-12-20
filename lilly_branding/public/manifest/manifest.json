@@ -3,7 +3,7 @@
  "short_name": "Lilly",
  "description": "Lilly team workspace. Support: support@lilly.lk",
  "start_url": "/hrms",
- "scope": "/hrms/",
+ "scope": "/hrms",
  "display": "standalone",
  "theme_color": "#9C4A55",
  "background_color": "#FAF5F0",

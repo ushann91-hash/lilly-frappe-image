@@ -48,9 +48,13 @@ def rewrite(html: str, path: str) -> str:
 
 def after_request(response=None, request=None):
 	try:
-		if response is None or request is None or getattr(response, "direct_passthrough", False):
+		if response is None or request is None:
 			return
-		if not (response.mimetype or "").startswith("text/html"):
+		if response.status_code != 200 or response.mimetype != "text/html":
+			return
+		if response.direct_passthrough or response.is_streamed:
+			return
+		if response.headers.get("Content-Encoding", "identity").strip().lower() != "identity":
 			return
 		html = response.get_data(as_text=True)
 		if "<head" not in html:
