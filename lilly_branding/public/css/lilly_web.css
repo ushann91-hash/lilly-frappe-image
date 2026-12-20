@@ -23,6 +23,12 @@ body[data-path="login"] .page-card .form-control:is(:focus, :focus-visible) {
 	outline: 2px solid #8A3D4A;
 	outline-offset: 2px;
 }
+/* Buttons/links: 2px #8A3D4A ring (>= 3:1 on white card and #F3F3F3 fills); replaces the upstream grey ring. */
+body[data-path="login"] :is(button, a, .es-button):focus-visible {
+	outline: 2px solid #8A3D4A !important;
+	outline-offset: 2px !important;
+	box-shadow: none !important;
+}
 body[data-path="login"] .page-card label,
 body[data-path="login"] .page-card .form-control::placeholder { color: var(--text-muted); }
 body[data-path="login"] .page-card .form-control::placeholder { opacity: 1; }
@@ -65,6 +71,12 @@ body[data-path="login"]::after {
 	background: #9C4A55; -webkit-mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat; mask: url(/assets/lilly_branding/images/lilly-wordmark.svg) center/contain no-repeat;
 }
 body[data-path="login"] input.form-control { font-size: 16px; }
+@media (max-width: 240px) {
+	/* ~200% phone zoom: leave room for the email placeholder (no clipping at 195 px). */
+	body[data-path="login"] .page-content-wrapper { padding-inline: 4px; }
+	body[data-path="login"] .page-card { padding-inline: 6px; }
+	body[data-path="login"] input.form-control { font-size: 13px !important; padding-inline: 6px !important; }
+}
 
 @media (min-width: 992px) {
 	body[data-path="login"]::before { position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: 52%; height: auto; z-index: 0; }

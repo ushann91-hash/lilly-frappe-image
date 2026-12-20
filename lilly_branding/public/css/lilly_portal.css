@@ -19,6 +19,14 @@ form .form-input:is([autocomplete="username"], [autocomplete="current-password"]
 	outline: 2px solid #8A3D4A;
 	outline-offset: 2px;
 }
+/* Buttons/links: clean 2px #8A3D4A ring (6.8:1 on cream); drops the upstream grey 3px box-shadow ring. */
+:is(button, a, [role="button"]):is(:focus, :focus-visible) {
+	box-shadow: none !important;
+}
+:is(button, a, [role="button"]):focus-visible {
+	outline: 2px solid #8A3D4A !important;
+	outline-offset: 2px !important;
+}
 @media (max-width: 400px) {
 	/* Reduce the login wrapper's 32px gutters as the viewport narrows. */
 	.px-8:has(> form .form-input[autocomplete="current-password"]) {
