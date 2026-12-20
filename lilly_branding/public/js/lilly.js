@@ -4,6 +4,21 @@
 	var VENDOR = /Frappe HR|ERPNext|Frappe/g; // lilly-allow
 	var VENDOR_HREF = /frappe\.io|erpnext\.com|frappehr\.com|frappecloud\.com|github\.com\/frappe/i; // lilly-allow
 
+	// Relabel app tiles (the server boot hook already does app_data; apps_data is built later)
+	function fixApps() {
+		try {
+			var b = window.frappe && frappe.boot; if (!b) return;
+			var T = b.lilly_app_titles || {}, L = b.lilly_app_logo;
+			((b.apps_data && b.apps_data.apps) || []).forEach(function (a) {
+				if (T[a.name]) { a.title = T[a.name]; if (L) a.logo = L; }
+			});
+			(b.app_data || []).forEach(function (a) {
+				if (T[a.app_name]) { a.app_title = T[a.app_name]; if (L) a.app_logo_url = L; }
+			});
+		} catch (e) {}
+	}
+	fixApps();
+
 	function fixTitle() {
 		var t = document.title;
 		if (VENDOR.test(t)) { VENDOR.lastIndex = 0; document.title = t.replace(VENDOR, "Lilly"); }

@@ -18,6 +18,7 @@ website_context = {
 }
 
 boot_session = "lilly_branding.boot.boot_session"
+extend_bootinfo = "lilly_branding.boot.extend_bootinfo"
 
 # Rewrites title/meta/manifest/icons of served HTML (desk, web, /hrms) without touching upstream source.
 after_request = ["lilly_branding.overrides.after_request"]

@@ -16,6 +16,7 @@ _THEME = re.compile(r'(<meta[^>]+name=["\']theme-color["\'][^>]+content=["\'])[^
 _MANIFEST = re.compile(r'(<link[^>]+rel=["\']manifest["\'][^>]+href=["\'])[^"\']*', re.I)
 _APPLE_ICON = re.compile(r'(<link[^>]+rel=["\']apple-touch-icon["\'][^>]*href=["\'])[^"\']*', re.I)
 _ICON = re.compile(r'(<link[^>]+rel=["\'](?:shortcut )?icon["\'][^>]*href=["\'])[^"\']*', re.I)
+_BUILT_ON = re.compile(r"<!--\s*Built on Frappe[^>]*-->\s*")  # lilly-allow
 _GENERATOR = re.compile(r'(<meta[^>]+name=["\']generator["\'][^>]+content=["\'])[^"\']*', re.I)
 
 
@@ -33,6 +34,7 @@ def rewrite(html: str, path: str) -> str:
 	html = _MANIFEST.sub(r"\g<1>" + ASSETS + "/manifest/manifest.json", html)
 	html = _APPLE_ICON.sub(r"\g<1>" + ASSETS + "/images/icon-180.png", html)
 	html = _GENERATOR.sub(r"\1Lilly", html)
+	html = _BUILT_ON.sub("", html)
 	if is_portal:
 		html = _ICON.sub(r"\g<1>" + ASSETS + "/images/lilly-favicon.svg", html)
 		inject = (
