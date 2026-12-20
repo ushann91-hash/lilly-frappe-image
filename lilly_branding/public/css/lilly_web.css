@@ -23,6 +23,17 @@ body[data-path="login"] .lilly-sub { color: #6B6B6B; font-size: 14px; text-align
 /* Brand panel: mobile = 120px pink strip with logo */
 body[data-path="login"] { position: relative; min-height: 100vh; }
 body[data-path="login"]::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 120px; z-index: 0; background: linear-gradient(160deg, #FFB6DD, #FFE0F0); }
+body[data-path="login"] button.toggle-password {
+	background: transparent;
+	border: 0;
+	padding: 4px;
+	line-height: 1;
+	border-radius: 4px;
+}
+body[data-path="login"] button.toggle-password:focus-visible {
+	outline: 2px solid #9C4A55;
+	outline-offset: 2px;
+}
 /* Reserve room under the 120px strip so the card never sits under the logo (< 992px). */
 body[data-path="login"] .page-content-wrapper { position: relative; z-index: 2; padding: 144px 16px 24px; box-sizing: border-box; }
 body[data-path="login"] .page-card { width: 100%; margin-left: auto; margin-right: auto; box-sizing: border-box; }
